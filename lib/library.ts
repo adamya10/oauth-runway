@@ -151,20 +151,20 @@ const gmail: Guide = {
   app: "Gmail",
   website: "https://mail.google.com",
   source: "library",
-  checkedOn: "2026-12-29",
+  checkedOn: "2026-12-30",
   oauthSupport: "yes",
   difficulty: "Hard",
   verdict: "It depends on one choice: sending email is a manageable review, while reading email is a long one. If you only need to send, ask for gmail.send and nothing more.",
   handsOn: "Half a day to send, several days to read",
-  wait: "About 10 business days to send, several weeks to read",
+  wait: "About 10 business days to send, about 6 weeks to read",
   handsOnMinutes: 1440,
   waitDays: 42,
-  waitEvidence: docs("https://support.google.com/cloud/answer/13463817?hl=en", undefined, "Google gives 10 business days for sensitive scopes, and only says several weeks for restricted ones. The chart draws that as six weeks, which is our guess."),
+  waitEvidence: docs("https://support.google.com/cloud/answer/13463817?hl=en", undefined, "Google gives these as estimates and says they are not guaranteed."),
   routes: [
     { name: "Personal app", goodFor: "Connecting only your own account", approval: "None", wait: "None. You can't switch it to a public app later" },
     { name: "Testing mode", goodFor: "Building and demos", approval: "None, for up to 100 test users you add by hand", wait: "None" },
     { name: "Send only (gmail.send)", goodFor: "Outreach and notifications", approval: "Brand and sensitive scope checks", wait: "About 10 business days" },
-    { name: "Read or change mail", goodFor: "Inbox assistants", approval: "Restricted scope review, usually with an outside security assessment", wait: "Several weeks, repeated yearly" }
+    { name: "Read or change mail", goodFor: "Inbox assistants", approval: "Restricted scope review, usually with an outside security assessment", wait: "About 6 weeks, then a yearly assessment" }
   ],
   requirements: [
     { text: "A domain you own and have verified, with a public homepage and a privacy policy on it.", evidence: docs(G_RESTRICTED) },
@@ -177,7 +177,7 @@ const gmail: Guide = {
     { title: "Set up the project in testing mode", detail: "Create a Google Cloud project, turn on the Gmail API, fill in the consent screen and add your test users.", owner: "you", evidence: docs(G_AUDIENCE, "limited to up to 100 test users listed in the OAuth consent screen") },
     { title: "Build and test the connection", detail: "Expect test users to reconnect every 7 days. It is a testing rule, not a bug in your code.", owner: "agent", evidence: docs(G_AUDIENCE) },
     { title: "Verify your brand", detail: "Prove you own the domain, then publish your app name, logo, homepage and privacy policy.", owner: "you", evidence: docs(G_RESTRICTED) },
-    { title: "Submit your scopes for review", detail: "Send the reasons and the video. For reading mail, allow several weeks.", owner: "both", evidence: docs(G_RESTRICTED, "restricted scopes verification process can potentially take several weeks to complete") },
+    { title: "Submit your scopes for review", detail: "Send the reasons and the video. For reading mail, allow about 6 weeks, and longer if you are slow to answer their questions.", owner: "both", evidence: docs(G_RESTRICTED, "restricted scopes verification process can potentially take several weeks to complete") },
     { title: "Complete the security assessment, if you need one", detail: "Required when restricted data passes through or is stored on your servers. Budget for it every year.", owner: "you", evidence: docs(G_RESTRICTED) }
   ],
   blockers: [
@@ -187,7 +187,7 @@ const gmail: Guide = {
   ],
   agentCan: ["Work out the smallest scope for your feature", "Draft the scope reasons, privacy policy points and a video script", "Write the connection and data deletion code"],
   youMust: ["Prove you own the domain", "Record and submit the demo video", "Hire the security assessor and sign off the result"],
-  unknowns: ["What the security assessment costs. Google's page doesn't give a price.", "Exactly how long the restricted review takes. Google only says several weeks."]
+  unknowns: ["What the security assessment costs. Google's page doesn't give a price.", "How long your own review will take. Google estimates 6 weeks for reading mail, but says that isn't guaranteed."]
 };
 
 type Check = { slug: string; url: string; quote: string; found: boolean };

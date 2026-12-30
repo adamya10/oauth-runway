@@ -7,7 +7,8 @@ export const metadata: Metadata = { title: "How we check" };
 const FOUND = [
   { h: "Slack has old and new rules online at the same time", p: "Some Slack pages say you need 5 active workspaces and about 7 weeks. The newer ones say 10 workspaces and up to 10 weeks, plus a first check of up to 10 business days. We used the newer pages." },
   { h: "Notion's review is easy to misread", p: "Its docs say public connections must pass a security review. The rest of the sentence matters: that is only to be listed in the Marketplace. You can connect users without it." },
-  { h: "Google has two different limits of 100", p: "One is 100 test users you add by hand, who lose access after 7 days. The other is 100 new users for the whole life of an unverified app, and it can't be reset. The guide keeps them apart." }
+  { h: "Google has two different limits of 100", p: "One is 100 test users you add by hand, who lose access after 7 days. The other is 100 new users for the whole life of an unverified app, and it can't be reset. The guide keeps them apart." },
+  { h: "We got Gmail's wait wrong at first", p: "Our first version said Google only promises several weeks for apps that read email. One quote failed our code's check, so we went back and found a second Google page that estimates 6 weeks. We corrected the guide." }
 ];
 const OPEN = [
   "GitHub's setup page doesn't mention a review. We read that as no review, but the page doesn't say so.",
