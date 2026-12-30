@@ -11,7 +11,7 @@ const STAGES = {
   write: "Writing your guide",
   check: "Checking every quote against the page it came from"
 } as const;
-type Line = { text: string; failed?: boolean };
+type Line = { tag: "start" | "step" | "search" | "read" | "skip"; text: string };
 type Event =
   | { type: "stage"; stage: keyof typeof STAGES }
   | { type: "search"; text: string }
@@ -65,9 +65,9 @@ export function Generator() {
         for (const row of rows) {
           if (!row) continue;
           const ev = JSON.parse(row) as Event;
-          if (ev.type === "stage") setStage(STAGES[ev.stage]);
-          else if (ev.type === "search") setLines((l) => [...l, { text: `Searched for “${ev.text}”` }]);
-          else if (ev.type === "read") setLines((l) => [...l, ev.ok ? { text: `Read ${ev.url}` } : { text: `Couldn't read ${ev.url || "a page"}`, failed: true }]);
+          if (ev.type === "stage") { setStage(STAGES[ev.stage]); setLines((l) => [...l, { tag: "step", text: STAGES[ev.stage] }]); }
+          else if (ev.type === "search") setLines((l) => [...l, { tag: "search", text: ev.text }]);
+          else if (ev.type === "read") setLines((l) => [...l, ev.ok ? { tag: "read", text: ev.url } : { tag: "skip", text: `Couldn't open ${ev.url || "a page"}` }]);
           else if (ev.type === "error") { finished = true; setError(ev.message); }
           else if (ev.type === "done") {
             finished = true;
@@ -86,25 +86,38 @@ export function Generator() {
 
   return (
     <div>
-      <form className="ask" onSubmit={(e) => { e.preventDefault(); void run(); }}>
-        <label htmlFor="app" className="visually-hidden">App name or website</label>
-        <input id="app" value={app} onChange={(e) => setApp(e.target.value)} placeholder="App name or website, like Airtable" required minLength={2} maxLength={120} autoComplete="off" disabled={busy} />
-        <button type="submit" disabled={busy}>{busy ? "Working" : "Get the guide"}</button>
-      </form>
-      {known && (
-        <p className="note measure" style={{ marginTop: "1.25rem" }} role="status">
-          We already have a guide for {known.app}. <Link href={`/guides/${known.slug}`}>Open it</Link>, or{" "}
-          <button className="quiet" style={{ marginTop: "0.5rem" }} onClick={() => void run(true)}>Watch the agent write a new one</button>
-        </p>
-      )}
-      {error && <p className="error measure" style={{ marginTop: "1.25rem" }} role="alert">{error}</p>}
-      {busy && (
-        <div className="progress note">
-          <h3 role="status">{stage}</h3>
-          <p className="soft">{seconds} {seconds === 1 ? "second" : "seconds"} so far. This can take a few minutes, so keep this page open.</p>
-          <ol ref={list}>{lines.map((l, i) => <li key={i} className={l.failed ? "failed" : undefined}>{l.text}</li>)}</ol>
+      <div className="term">
+        <form className="ask" onSubmit={(e) => { e.preventDefault(); void run(); }}>
+          <label htmlFor="app"><span aria-hidden="true">$ runway</span><span className="visually-hidden">App name or website</span></label>
+          <input id="app" value={app} onChange={(e) => setApp(e.target.value)} placeholder="e.g. airtable" required minLength={2} maxLength={120} autoComplete="off" autoCapitalize="off" spellCheck={false} disabled={busy} />
+          <button type="submit" disabled={busy}>{busy ? "Running" : "Run"}</button>
+        </form>
+        <div className="out">
+          {busy && (
+            <>
+              <p className="visually-hidden" role="status">{stage}</p>
+              <ol ref={list}>{lines.map((l, i) => <li key={i}><b className={l.tag}>{l.tag}</b><span>{l.text}</span></li>)}</ol>
+              <p className="line now"><b className="step">{seconds}s</b><span>This can take a few minutes, so keep this page open.<i className="caret" aria-hidden="true" /></span></p>
+            </>
+          )}
+          {!busy && error && <p className="line" role="alert"><b className="error">error</b><span>{error}</span></p>}
+          {!busy && !error && known && (
+            <div role="status">
+              <p className="line"><b className="read">found</b><span>We already have a guide for {known.app}. <Link href={`/guides/${known.slug}`}>Open it</Link></span></p>
+              <p className="line"><b className="step">or</b><span><button type="button" className="textlink" onClick={() => void run(true)}>watch the agent write a new one</button></span></p>
+            </div>
+          )}
+          {!busy && !error && !known && !guide && (
+            <>
+              <p className="line"><b className="step">e.g.</b><span>What we found when an agent followed our own <Link href="/guides/github">GitHub guide</Link>:</span></p>
+              <p className="line"><b className="read">tried</b><span>registered an app, signed in, landed on the right page</span></p>
+              <p className="line"><b className="skip">open</b><span>creating the client secret is not confirmed</span></p>
+              <p className="line"><b className="read">done</b><span>Easy. About 15 minutes. No approval wait to start.</span></p>
+            </>
+          )}
+          {!busy && guide && <p className="line"><b className="read">done</b><span>Your guide is below.</span></p>}
         </div>
-      )}
+      </div>
       {guide && (
         <div style={{ marginTop: "2.5rem" }}>
           <p className="note warn measure">Saving isn't set up on this site, so this guide has no link. Download it before you leave.</p>

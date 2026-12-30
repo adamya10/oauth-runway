@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "@fontsource-variable/schibsted-grotesk/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" style={{ colorScheme: "dark" }}>
       <body>
         <header className="wrap top">
-          <Link href="/" className="brand">OAuth Runway</Link>
+          <Link href="/" className="brand">~/oauth-runway</Link>
           <nav aria-label="Main">
             <Link href="/#guides">Guides</Link>
             <Link href="/how-we-check">How we check</Link>

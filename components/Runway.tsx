@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PixelIcon } from "./PixelIcon.tsx";
 import type { Guide } from "@/lib/guide.ts";
 
 const MAX = 90;
@@ -42,7 +43,7 @@ export function Runway({ guides }: { guides: Guide[] }) {
       <Scale />
       {sorted.map((g) => (
         <Link key={g.slug} href={`/guides/${g.slug}`} className="row">
-          <span className="name">{g.app}</span>
+          <span className="name"><PixelIcon slug={g.slug} />{g.app}</span>
           <Track g={g} />
           <span className="said">{g.difficulty}. {g.handsOn}. Approval wait: {g.wait.charAt(0).toLowerCase() + g.wait.slice(1)}.</span>
         </Link>

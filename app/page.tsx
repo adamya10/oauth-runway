@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Generator } from "@/components/Generator.tsx";
+import { PixelDev } from "@/components/PixelDev.tsx";
 import { Runway } from "@/components/Runway.tsx";
 import { library } from "@/lib/library.ts";
 
@@ -7,8 +8,11 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <h1>Will connecting this app take an hour or three months?</h1>
-        <p className="lead">Before your users can connect an app to your agent, you may need to register with that provider and wait for approval. Find out what it takes and what to do first.</p>
+        <div className="intro">
+          <h1>Will your OAuth app take an hour or three months?</h1>
+          <p className="lead">Before your users can connect an app to your agent, you may need to register with that provider and wait for approval. Find out what it takes and what to do first.</p>
+        </div>
+        <PixelDev />
         <Generator />
       </section>
       <section className="block" id="guides">

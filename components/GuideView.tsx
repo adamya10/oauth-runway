@@ -1,5 +1,6 @@
 import { allEvidence, tally, type Guide } from "@/lib/guide.ts";
 import { EvidenceNote } from "./EvidenceNote.tsx";
+import { PixelIcon } from "./PixelIcon.tsx";
 import { Key, Scale, Track } from "./Runway.tsx";
 import { ShareBar } from "./ShareBar.tsx";
 
@@ -18,7 +19,7 @@ export function GuideView({ g, canLink }: { g: Guide; canLink: boolean }) {
   return (
     <article>
       <div className="guide-head">
-        <h1>{g.app} OAuth app</h1>
+        <h1 className="with-icon"><PixelIcon slug={g.slug} size={48} />{g.app} OAuth app</h1>
         <p className="lead">{g.verdict}</p>
         {g.oauthSupport !== "yes" && (
           <p className="note warn measure">{g.oauthSupport === "no" ? `As far as we could find, ${g.app} doesn't offer OAuth to outside developers. The steps below cover what it offers instead.` : `We couldn't confirm that ${g.app} offers OAuth to outside developers. Ask them before you build.`}</p>
@@ -30,7 +31,7 @@ export function GuideView({ g, canLink }: { g: Guide; canLink: boolean }) {
         </dl>
         <div className="runway">
           <Scale />
-          <div className="row"><span className="name">{g.app}</span><Track g={g} /></div>
+          <div className="row"><span className="name"><PixelIcon slug={g.slug} />{g.app}</span><Track g={g} /></div>
           <Key />
         </div>
         <ShareBar guide={g} canLink={canLink} />
