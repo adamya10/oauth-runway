@@ -4,7 +4,7 @@ export type Difficulty = "Easy" | "Medium" | "Hard";
 
 // How we know something. The labels a reader sees are in EVIDENCE_LABELS.
 export type EvidenceStatus =
-  | "tested" // a person did this and it worked as written
+  | "tested" // done on the provider's real site, by an agent or a person
   | "quoted" // the exact words were found on the cited page by our code
   | "docs" // read in the provider's docs, exact words not re-checked by code
   | "estimate" // our judgment, not a fact from a source
@@ -64,7 +64,7 @@ export type Guide = {
 export type Attempt = { host: string; url: string; ok: boolean; result: string };
 
 export const EVIDENCE_LABELS: Record<EvidenceStatus, { short: string; long: string }> = {
-  tested: { short: "Tested by hand", long: "A person did this and it worked as written." },
+  tested: { short: "Tried for real", long: "An agent or a person did this on the provider's real site, and we describe what happened." },
   quoted: { short: "Matched to source", long: "Our code found these exact words on the linked page." },
   docs: { short: "From the docs", long: "Read in the provider's docs. The exact wording has not been re-checked by code." },
   estimate: { short: "Our estimate", long: "A judgment call, not a fact from a source." },
@@ -112,7 +112,7 @@ export function toMarkdown(g: Guide): string {
     `- **Hands-on time:** ${g.handsOn} (our estimate)`,
     `- **Waiting for approval:** ${g.wait}${cite(g.waitEvidence)}`,
     `- **Checked on:** ${g.checkedOn}`,
-    `- **Tested by hand:** ${g.testedByHand ?? "Not yet"}`,
+    `- **Tried for real:** ${g.testedByHand ?? "Not yet"}`,
     ""
   ];
   if (g.routes.length) {

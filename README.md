@@ -51,7 +51,7 @@ Optional variables: `GUIDE_MODEL` (default `claude-sonnet-5-6`) and `DAILY_LIMIT
 - The summary, difficulty and route table in a live guide aren't checked line by line.
 - Hands-on times are estimates.
 - Pages that need a login, or only load in a browser, may be missed. PDFs are skipped.
-- No approval was submitted to any provider. Each guide says whether a person has followed its steps.
+- Only the GitHub guide has been tried on the real site: an agent registered an app and signed in, but didn't create a client secret. No approval was submitted to any provider.
 - Guides don't update themselves. Each one shows the date it was checked.
 
 ## Tests

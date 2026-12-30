@@ -9,7 +9,7 @@ export function GuideView({ g, canLink }: { g: Guide; canLink: boolean }) {
   const t = tally(g);
   const total = allEvidence(g).length;
   const parts = [
-    t.tested && `${t.tested} tested by hand`,
+    t.tested && `${t.tested} tried for real`,
     t.quoted && `${t.quoted} matched word for word to the source`,
     t.docs && `${t.docs} read in the docs`,
     t.estimate && `${t.estimate} our own estimate`,
@@ -92,7 +92,7 @@ export function GuideView({ g, canLink }: { g: Guide; canLink: boolean }) {
         <h2>How sure are we?</h2>
         <div className="measure" style={{ display: "grid", gap: "0.9rem" }}>
           <p>Of {total} claims: {parts.join(", ")}. Checked on {g.checkedOn}.</p>
-          <p><b>Tested by hand:</b> {g.testedByHand ?? "Not yet. Nobody has followed these steps start to finish."}</p>
+          <p><b>Tried for real:</b> {g.testedByHand ?? "Not yet. Nobody has followed these steps start to finish."}</p>
           {g.attempts && g.attempts.length > 0 && <div><b>What our code tried:</b><ul className="bullets">{g.attempts.map((a) => <li key={a.host}>{a.result}</li>)}</ul></div>}
           {g.unknowns.length > 0 && <div><b>Confirm these yourself:</b><ul className="bullets">{g.unknowns.map((x) => <li key={x}>{x}</li>)}</ul></div>}
           {g.source === "live" && <p className="soft">An AI agent wrote this guide from the pages it opened. The route table and the summary at the top aren't checked line by line, so follow the links before you plan around them.</p>}

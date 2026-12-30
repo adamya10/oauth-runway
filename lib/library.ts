@@ -5,6 +5,7 @@ import type { Attempt, Evidence, Guide } from "./guide.ts";
 import checks from "../data/source-checks.json" with { type: "json" };
 
 const docs = (url: string, quote?: string, note?: string): Evidence => ({ status: "docs", url, quote, note });
+const tested = (note: string, url?: string): Evidence => ({ status: "tested", note, url });
 const estimate = (note?: string): Evidence => ({ status: "estimate", note });
 const unconfirmed = (note: string, url?: string): Evidence => ({ status: "unconfirmed", note, url });
 
@@ -26,7 +27,7 @@ const github: Guide = {
   app: "GitHub",
   website: "https://github.com",
   source: "library",
-  checkedOn: "2026-12-29",
+  checkedOn: "2026-12-30",
   oauthSupport: "yes",
   difficulty: "Easy",
   verdict: "You can register the app and start connecting users the same day. The wait, if there is one, comes later: company accounts often need their own admin to approve you.",
@@ -34,31 +35,34 @@ const github: Guide = {
   wait: "None to start",
   handsOnMinutes: 15,
   waitDays: 0,
-  waitEvidence: docs(GH_CREATE, undefined, "The setup page lists no review step. That is an absence, not a promise."),
+  waitEvidence: tested("Our test app was created at once and its sign-in page worked straight away, with no review step. We signed in as the app's owner."),
   routes: [
     { name: "OAuth app", goodFor: "Signing people in and acting as them", approval: "None described in GitHub's setup docs", wait: "None" },
     { name: "GitHub App", goodFor: "Repo access with tighter permissions. GitHub prefers this one", approval: "The account or organization installs it", wait: "Depends on their admin" }
   ],
   requirements: [
     { text: "A GitHub account, or admin access to the organization that will own the app.", evidence: docs(GH_CREATE, "under any organization you have administrative access to") },
-    { text: "Your callback URL: the page GitHub sends people back to. You can add up to 10.", evidence: docs(GH_CREATE, "You can enter up to 10 callback URLs") },
+    { text: "Your redirect URI: the page GitHub sends people back to. GitHub's docs also call it a callback URL. You can add up to 10.", evidence: docs(GH_CREATE, "You can enter up to 10 callback URLs") },
     { text: "A public homepage URL and an app name you are happy for anyone to see.", evidence: docs(GH_CREATE, "Only use information in your OAuth app that you consider public") }
   ],
   steps: [
     { title: "Decide: OAuth app or GitHub App", detail: "If you need repository access, look at a GitHub App first. It gives you narrower permissions and tokens that expire.", owner: "both", evidence: docs(`${GH}/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app`, "In general, GitHub Apps are preferred over OAuth apps") },
-    { title: "Open the registration form", detail: "Go to Settings, then Developer settings, then OAuth apps, then New OAuth App.", owner: "you", evidence: docs(GH_CREATE, "In the left sidebar, click Developer settings") },
-    { title: "Fill in the form", detail: "Add the name, homepage and callback URL. Token expiry is on by default, so leave it on if your code can refresh tokens.", owner: "you", evidence: docs(GH_CREATE, "type the callback URL of your app") },
-    { title: "Create a client secret and store it", detail: "Copy the client ID, generate a secret and put both in your secret store, never in your code.", owner: "you", evidence: unconfirmed("GitHub's setup page did not describe this step. It needs a hands-on check.") },
-    { title: "Try the full sign-in", detail: "Send yourself through the flow and check that you land back on your callback URL.", owner: "both", evidence: estimate("Good practice for any OAuth app.") }
+    { title: "Open the registration form", detail: "Go to Settings, then Developer settings, then OAuth Apps, then New OAuth app.", owner: "both", evidence: tested("The menu was exactly here on 30 December 2026.", "https://github.com/settings/developers") },
+    { title: "Fill in the form", detail: "Add the name, homepage and at least one redirect URI. Leave Allow wildcard matching off, because it lets sign-in tokens go to other pages and subdomains. Token expiry is on by default, so leave it on if your code can refresh tokens.", owner: "both", evidence: tested("An agent filled this in from a signed-in browser. GitHub created the app immediately.") },
+    { title: "Create a client secret and store it", detail: "On your app's page, copy the client ID, then click Generate a new client secret. Put both in your secret store, never in your code.", owner: "you", evidence: unconfirmed("The button is there, but we didn't press it, so that no secret was created. What happens next is untested.") },
+    { title: "Try the full sign-in", detail: "Send yourself through the flow and check that you land back on your redirect URI.", owner: "both", evidence: tested("We signed in to our test app and landed on the right page. We stopped there, before swapping the code for a token.") }
   ],
   blockers: [
+    { problem: "GitHub says: The redirect_uri is not associated with this application.", fix: "The address in your sign-in link doesn't match one you saved. Add it to the app's Redirect URIs, or correct the link.", evidence: tested("We sent a wrong address on purpose and got this message.") },
+    { problem: "New users hesitate at the sign-in page.", fix: "GitHub shows people when your app was created and roughly how many users it has. Add a clear name and logo, and tell your first users what they will see.", evidence: tested("Our new app showed Created less than a day ago and Fewer than 10 GitHub users.") },
     { problem: "It works for you, but not on a company's repos.", fix: "Their organization is probably blocking unapproved apps. Ask an owner to approve yours, and tell customers about this before they connect.", evidence: docs(`${GH_ORG}/approving-oauth-apps-for-your-organization`, "must request approval from an organization owner before they can authorize an OAuth app") },
     { problem: "New organizations block you straight away.", fix: "That is the default setting. Plan for an approval step with every new company.", evidence: docs(`${GH_ORG}/enabling-oauth-app-access-restrictions-for-your-organization`, "OAuth app access restrictions are enabled by default") },
     { problem: "GitHub sends people to the wrong page.", fix: "If you leave out redirect_uri, GitHub uses the first callback URL you saved. Pass it every time.", evidence: docs(`${GH}/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps`, "GitHub will redirect users to the first callback URL configured in the OAuth app settings") }
   ],
-  agentCan: ["Compare an OAuth app with a GitHub App for your use case", "Write the name, description and callback URLs for you to paste", "Write the sign-in code and a test for it"],
-  youMust: ["Sign in to GitHub and register the app", "Create and store the client secret", "Ask customer organizations to approve the app"],
-  unknowns: ["GitHub's setup page doesn't mention any review. We read that as no review, but the page doesn't say so outright."]
+  agentCan: ["Fill in the registration form, if you let it use your signed-in browser", "Compare an OAuth app with a GitHub App for your use case", "Write the name, description and callback URLs for you to paste", "Write the sign-in code and a test for it"],
+  youMust: ["Sign in to GitHub and approve the registration", "Create and store the client secret", "Ask customer organizations to approve the app"],
+  testedByHand: "Mostly. On 30 December 2026 an AI agent followed these steps in a real GitHub account. It registered an app, signed in and landed on the right page. It didn't create a client secret or swap the code for a token.",
+  unknowns: ["Whether anything changes as your app grows. We tested a brand new app with one user, who was also its owner.", "How company approval looks in practice. That part comes from GitHub's docs."]
 };
 
 const notion: Guide = {
