@@ -33,6 +33,7 @@ export function GuideView({ g, canLink }: { g: Guide; canLink: boolean }) {
           <Scale />
           <div className="row"><span className="name"><PixelIcon slug={g.slug} />{g.app}</span><Track g={g} /></div>
           <Key />
+          {g.waitDays === 0 && g.waitEvidence.status === "unconfirmed" && <p className="ev unconfirmed"><b>No wait is drawn because none is stated.</b> That doesn't mean there isn't one.</p>}
         </div>
         <ShareBar guide={g} canLink={canLink} />
       </div>

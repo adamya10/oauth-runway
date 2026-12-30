@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { EVIDENCE_LABELS, tally } from "@/lib/guide.ts";
 import { checksRanOn, library } from "@/lib/library.ts";
 
 export const metadata: Metadata = { title: "How we check" };
 
-const FOUND = [
+const FOUND: { h: string; p: string; href?: string; link?: string }[] = [
+  { h: "We read a guide the agent wrote live", p: "We asked for Linear, which isn't in our library. The code matched 13 of 15 claims to Linear's pages and marked two as not confirmed. We then checked two of the matched claims ourselves, the separate workspace advice and the link that fills in the setup form, and both were right. We also saw that the chart looked like no wait when the truth was no stated wait, so it now says so.", href: "/g/20261230-ad85fd28be31", link: "See the Linear guide" },
   { h: "We registered a real GitHub app, and the guide changed", p: "An agent followed our own steps in a real account. GitHub's form says redirect URI where we said callback URL, and it has a wildcard option we hadn't warned about. It also showed us the exact error for a wrong address, and that new apps look unproven to users. An agent could fill in the form itself, so we changed who does those steps." },
   { h: "Slack has old and new rules online at the same time", p: "Some Slack pages say you need 5 active workspaces and about 7 weeks. The newer ones say 10 workspaces and up to 10 weeks, plus a first check of up to 10 business days. We used the newer pages." },
   { h: "Notion's review is easy to misread", p: "Its docs say public connections must pass a security review. The rest of the sentence matters: that is only to be listed in the Marketplace. You can connect users without it." },
@@ -53,7 +55,7 @@ export default function Page() {
       </section>
       <section className="block">
         <h2>What checking changed</h2>
-        <ul className="plain measure">{FOUND.map((f) => <li key={f.h}><h3>{f.h}</h3><p>{f.p}</p></li>)}</ul>
+        <ul className="plain measure">{FOUND.map((f) => <li key={f.h}><h3>{f.h}</h3><p>{f.p}{f.href && <> <Link href={f.href}>{f.link}</Link>.</>}</p></li>)}</ul>
       </section>
       <section className="block">
         <h2>What we couldn't confirm</h2>

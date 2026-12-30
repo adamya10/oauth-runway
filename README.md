@@ -2,7 +2,11 @@
 
 Look up an app and find out how long it takes to set up an OAuth app and get it approved, what you need, and what to do next. If the app isn't in the library, an agent researches it and writes a guide while you watch, then gives you a link to share.
 
-Built for the Composio APM, Integrations take-home.
+Live site: https://oauth-runway-five.vercel.app
+
+Example written live by the agent: https://oauth-runway-five.vercel.app/g/20261230-ad85fd28be31 (Linear)
+
+Built by Adamya Rana with Claude, for the Composio APM, Integrations take-home.
 
 ## Try it
 
